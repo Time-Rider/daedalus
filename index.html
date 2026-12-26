@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daedalus — Map Generator</title>
+  </head>
+  <body>
+    <main>
+      <form id="controls">
+        <div class="settings">
+          <fieldset>
+            <legend>Map</legend>
+            <div class="fields">
+              <label class="primary" title="Target obstacle coverage; actual coverage depends on the count limits and available space.">Coverage (%) <input id="coverage" type="number" min="0" max="30" step="any" value="10" required></label>
+              <label>Width <input id="width" type="number" min="400" max="2400" step="any" value="1200" required></label>
+              <label>Height <input id="height" type="number" min="300" max="1600" step="any" value="720" required></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Obstacles</legend>
+            <div class="ranges">
+              <div class="range" role="group" aria-labelledby="count-label"><span id="count-label">Count</span><div class="range-input"><input id="min-count" aria-label="Minimum obstacle count" type="number" min="0" max="100" step="1" value="10" required><span aria-hidden="true">–</span><input id="max-count" aria-label="Maximum obstacle count" type="number" min="0" max="100" step="1" value="20" required></div></div>
+              <div class="range" role="group" aria-labelledby="radius-label"><span id="radius-label">Radius</span><div class="range-input"><input id="min-radius" aria-label="Minimum obstacle radius" type="number" min="10" max="300" step="any" value="30" required><span aria-hidden="true">–</span><input id="max-radius" aria-label="Maximum obstacle radius" type="number" min="10" max="300" step="any" value="85" required></div></div>
+              <div class="range" role="group" aria-labelledby="vertices-label"><span id="vertices-label">Vertices</span><div class="range-input"><input id="min-vertices" aria-label="Minimum obstacle vertices" type="number" min="3" max="12" step="1" value="3" required><span aria-hidden="true">–</span><input id="max-vertices" aria-label="Maximum obstacle vertices" type="number" min="3" max="12" step="1" value="12" required></div></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Placement</legend>
+            <div class="fields">
+              <label>Attempts <input id="attempts" type="number" min="1" max="10000" step="1" value="1000" required></label>
+              <label>Clearance <input id="clearance" type="number" min="0" max="200" step="any" value="16" required></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="actions">
+          <div class="buttons">
+            <button type="submit" id="generate">Generate</button>
+            <button type="button" id="save" disabled>Save SVG</button>
+          </div>
+        </div>
+      </form>
+      <div class="feedback">
+        <div id="status" role="status" aria-live="polite"></div>
+      </div>
+      <div id="preview"></div>
+    </main>
+    <script type="module" src="/app/main.ts"></script>
+  </body>
+</html>
