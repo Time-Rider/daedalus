@@ -1,18 +1,25 @@
 # Daedalus
 
-Daedalus is a 2D map generator for game levels, simulated environments, and navigation and pathfinding tests. It is being developed as an npm package, with a web app for experimenting with settings and exporting maps as SVG.
+Daedalus is a 2D map generator for game levels, simulated environments, and testing navigation and pathfinding. It is being developed as an npm package, with a web app for experimenting with settings and exporting maps as SVG.
 
 ## Project goals
 
-The goal is to create varied maps from randomly shaped obstacles. These capabilities are planned and not yet fully implemented.
+The goal is to create varied maps using randomly shaped obstacles. These capabilities are planned and not yet fully implemented.
 
 - Generate convex and concave obstacles with varied shapes and sizes.
-- Make obstacle coverage and layout configurable, including open spaces and labyrinths with narrow, irregular, non-grid corridors.
-- Combine open areas and multiple labyrinths, or create galleries within networks of corridors.
+- Make obstacle coverage and layout configurable, with layouts ranging from open spaces to labyrinths with narrow, irregular, non-grid corridors.
+- Combine open areas with multiple labyrinths or create open galleries within networks of corridors.
+- Keep corridors navigable and connected to the surrounding areas.
 - Support both smooth, natural-looking transitions and abrupt boundaries, such as a building or cave surrounded by open space.
-- Create nested labyrinths, such as buildings within a city.ßß
+- Create nested labyrinths, such as buildings within a city.
 
-Creating navigable, irregular corridors and combining them with open spaces at different scales is more challenging than generating sparse, open maps. The aim is to make these layouts work together while keeping coverage and layout configurable.
+## What makes the project ambitious
+
+Generating open spaces at around 15% obstacle coverage is relatively straightforward. Creating narrow, irregular corridors that remain navigable and feel less like a grid is much harder.
+
+The greater challenge is combining these spaces rather than treating them as separate map types: corridors need to connect meaningfully to open areas, transitions can be gradual or abrupt, and smaller labyrinths may sit inside larger ones. These features need to work together at different scales while keeping coverage and layout configurable.
+
+Achieving that variety may require combining several approaches, as no single known algorithm covers all cases. The challenge is not just choosing how to generate each region but also making the results fit together at different scales while providing useful control over the final map.
 
 ## Current implementation
 
