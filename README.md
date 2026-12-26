@@ -19,3 +19,9 @@ Creating navigable, irregular corridors and combining them with open spaces at d
 The existing generator creates maps with rectangular boundaries, polygonal obstacles, and connected passages, with a target obstacle coverage of up to 30%. The web app provides controls for map dimensions, coverage, obstacle count, radius and vertex ranges, placement attempts, and clearance, and can save the generated map as SVG. Obstacle count limits and available space can prevent the requested coverage from being reached.
 
 See [PACKAGE.md](./PACKAGE.md) for setup, usage, and the current package API.
+
+## Deployment
+
+GitHub Actions builds and tests pull requests and pushes to `main`. Successful builds on `main` deploy the web app to [GitHub Pages](https://time-rider.github.io/daedalus/). The workflow can also be run manually on `main`.
+
+In the repository's **Settings → Pages**, set the build and deployment source to **GitHub Actions**.
